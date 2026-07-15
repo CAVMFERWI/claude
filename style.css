@@ -1,0 +1,114 @@
+/* ==========================================================================
+   ESTILOS PADRÃO (Foco em Dispositivos Móveis - Telas Pequenas)
+   ========================================================================== */
+
+/* O box-sizing garante que o padding não "estoure" os 100% de largura que definiremos */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    padding: 20px;
+    margin: 0;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 100%; 
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* Empilhado no mobile */
+}
+
+.card-imagem {
+    width: 100%; /* Ocupa tudo no mobile */
+}
+
+.card-imagem img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.card-conteudo {
+    width: 100%; /* Ocupa tudo no mobile */
+    padding: 20px;
+}
+
+.btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%; 
+}
+.quadrado{
+    width: 100%;
+    height: 40vh;
+    border: 1px solid blue;
+}
+
+
+
+/* 1. CELULARES MUITO PEQUENOS (Telas até 320px) */
+@media screen and (max-width: 320px) {
+    .quadrado {
+        width: 50%;
+        background-color: red; 
+        height: 60vh;
+    }
+}
+
+/* 2. TABLETS / TELAS MÉDIAS (Telas a partir de 600px até 767px) */
+@media screen and (min-width: 600px) and (max-width: 767px) {
+    .quadrado {
+        width: 80%;
+        background-color: rgb(13, 255, 0); /* Verde no tablet */
+        height: 80vh; /* Ajustei a altura para o tablet */
+        border-radius: 20px;
+    }
+}
+
+/* 3. COMPUTADORES / TELAS GRANDES (Telas a partir de 768px) */
+@media screen and (min-width: 768px) {
+    /* O card fica lado a lado no desktop */
+    .card {
+        flex-direction: row; 
+        max-width: 600px;    
+        width: 100%;
+    }
+
+    .card-imagem {
+        width: 40%; 
+    }
+
+    .card-conteudo {
+        width: 60%; 
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .btn {
+        width: max-content; 
+    }
+
+    /* Estilo do quadrado no desktop */
+    .quadrado {
+        width: 100%;
+        background-color: blue; /* Azul no desktop */
+        height: 40vh;
+        border-radius: 0px;
+    }
+}
